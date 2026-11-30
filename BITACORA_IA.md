@@ -96,11 +96,19 @@ Primero ejecute y me mostro un error 404, luego revice el codigo y mire que la U
 
 ### 5. Pruebas: qué error introduje a propósito y qué prueba lo detectó
 
+Comprovaciones en POSTMAN:
+
 | Error introducido                       | Prueba                                 | Resultado                                                                                                       |
 |:----------------------------------------|:-------------------------------------- |:----------------------------------------------------------------------------------------------------------------|
 | Puse una temperatura por debajo de cero | { "valor": -300, "de": "C", "a": "F"}  | "codigo": "BAJO_CERO_ABSOLUTO", "mensaje": "La temperatura esta por debajo del cero absoluto (-273.15C)."       |
 | Puse un dato de tipo incorrecto         | {"valor": "texto", "de": "C","a": "F"} | "codigo": "SOLICITUD_INVALIDA", "mensaje": "Falta un campo obligatorio o algun campo tiene un tipo incorrecto." |
 | Cantidad invalida                       | { "valor": 100, "de": "X", "a": "F"}   | "codigo": "ESCALA_DESCONOCIDA","mensaje": "La escala debe ser exactamente 'C', 'F' o 'K'."                      |
+
+Comprovaciones Pruebas JUnit 5:
+
+| Error introducido                                                            | Prueba                              | 
+|:-----------------------------------------------------------------------------|:------------------------------------|
+| modifiqué el modo de redondeo a RoundingMode.HALF_DOWN en TemperaturaService | redondeaMitadHaciaArribaConHalfUp() |
 
 ### 6. Integración con el compañero (fecha, dirección, resultado, problemas)
 ### 7. Reflexión: ¿qué haría distinto la próxima vez?
