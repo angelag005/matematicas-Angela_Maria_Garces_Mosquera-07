@@ -111,7 +111,16 @@ Comprovaciones Pruebas JUnit 5:
 | modifiqué el modo de redondeo a RoundingMode.HALF_DOWN en TemperaturaService | redondeaMitadHaciaArribaConHalfUp() |
 
 ### 6. Integración con el compañero (fecha, dirección, resultado, problemas)
+
+Fecha: 02-12-2026.
+Dirección: Apagué el simulador falso del puerto 8090 (servicio-08-geometria-simulacion) y arranqué mi simulador en http://localhost:8081 (POST /api/simulador/pintura) apuntando al servicio real de mi compañero en http://172.20.10.3:8080 (POST /api/geometria/area) usando --proveedor.url=http://172.20.10.3:8080 sin tocar el código Java.
+Resultado: Al probar en Postman con RECTANGULO y TRIANGULO, mi simulador llamó al servicio real de mi compañero, sumó las áreas y calculó los galones redondeando hacia arriba con BigDecimal, respondiendo 200.
+Problemas: Al inicio olvidé apagar el proveedor simulado del puerto 8090 (servicio-08-geometria-simulacion), así que el simulador se seguía conectando a la prueba falsa en vez de al servicio de mi compañero; cuando lo detuve, ya se conectó bien.
+
 ### 7. Reflexión: ¿qué haría distinto la próxima vez?
+Trataria de decicarle mas tiempo a entender todo el funcionamiento del codigo y a estructurar de manera adecuada los PROMPT.
+Mirar bien las rutas de @RequestMapping y @PostMapping comparándolas con el contrato OpenAPI antes de correr el proyecto, para no perder tiempo con errores 404.
+Crear desde el principio el proveedor simulado en su carpeta aparte y hacer los commits feat y test paso a paso conforme vaya avanzando, en vez de dejar todo para el final.
 
 ## Lo que no se debe hacer
 - Pegar el contrato en la IA y aceptar el resultado sin leer ni el contrato ni el código.
